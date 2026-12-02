@@ -177,7 +177,7 @@
         if (r.status === 429) return Object.assign([], { more: false, diag: 'rate' });
         if (r.status === 401 || r.status === 403) return Object.assign([], { more: false, diag: 'auth' });
         if (r.status === 429) return Object.assign([], { more: false, diag: 'rate' });
-        if (!r.ok) return Object.assign([], { more: false });
+        if (!r.ok) return Object.assign([], { more: false, error: 'HTTP ' + r.status });
         const ct = (r.headers.get && r.headers.get('content-type')) || '';
         if (ct.indexOf('json') < 0) {
           // Gateway answered with a page instead of JSON: parse its embedded data.
@@ -261,6 +261,8 @@
       const items = await P.fetchPage(job, page, ...rest);
       row.pages = Math.max(row.pages, page); row.items += (items && items.length) || 0;
       if (items && items.error) row.error = String(items.error);
+      else if (items && items.diag === 'auth') row.error = 'Blocked or signed out (HTTP 401/403)';
+      else if (items && items.diag === 'rate') row.error = 'Rate limited (HTTP 429)';
       return items;
     } catch (e) { row.error = String((e && e.message) || e); throw e; }
   }
