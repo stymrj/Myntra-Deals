@@ -421,7 +421,7 @@
   const CSS = `
 :host{all:initial}
 *{box-sizing:border-box;margin:0}
-.app{--bg:#f4f5f8;--sf:#fff;--sf2:#eef0f4;--tx:#101218;--mt:#5f6573;--bd:#e2e5eb;--pr:#d6204e;--pr2:#b81b43;--ac:#ffe28a;--on:#111;--hd:#d6204e;--ok:#0b8a3d;--hot:#e0331f;
+.app{--bg:#f4f5f8;--sf:#fff;--sf2:#eef0f4;--tx:#101218;--mt:#5f6573;--bd:#e2e5eb;--pr:#d6204e;--pr2:#b81b43;--ac:#ff3f6c;--on:#111;--hd:#d6204e;--ok:#0b8a3d;--hot:#e0331f;
  position:absolute;inset:0;background:var(--bg);color:var(--tx);font:14px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",sans-serif;display:flex;flex-direction:column;-webkit-font-smoothing:antialiased}
 .app.dark{--bg:#0d0f14;--sf:#161920;--sf2:#1e222b;--tx:#eef0f4;--mt:#9097a6;--bd:#2a2f3a;--pr:#ff6f8f;--pr2:#ff6f8f;--ok:#34c26b;--hot:#ff5a45}
 button,input,select{font:inherit;color:inherit}
@@ -620,6 +620,13 @@ kbd{border:1px solid var(--bd);border-radius:5px;padding:0 5px;font-size:11px;fo
  .picker{top:auto;bottom:0;left:0;transform:none;width:100%;max-height:88%;border-radius:20px 20px 0 0}
  .toast{bottom:calc(16px + env(safe-area-inset-bottom))}
 }
+/* store skin */
+.app{--bg:#f5f5f6;--sf:#fff;--sf2:#f5f5f6;--tx:#282c3f;--mt:#62666f;--bd:#eaeaec;--pr:#e72b59;--pr2:#c81e4a;--ac:#ff3f6c;--on:#fff;--ok:#03a685;--hot:#d9363e;--sel:#fff0f4;--hbg:#fff;--htx:#282c3f;--hmt:#62666f;--hib:#f5f5f6;--mk:#ff3f6c;--mkt:#fff;--hsb:#d6245a;--hsbt:#fff}
+.app.dark{--bg:#121317;--sf:#1b1c22;--sf2:#24252d;--tx:#f1f1f4;--mt:#a9abb5;--bd:#33343d;--pr:#ff6d8f;--pr2:#ff9bb3;--ac:#ff3f6c;--on:#fff;--ok:#3fd3b0;--hot:#ff7b82;--sel:#3a1d27;--hbg:#1b1c22;--htx:#f1f1f4;--hmt:#a9abb5;--hib:#24252d}
+header{background:var(--hbg);color:var(--htx);border-bottom:0;box-shadow:0 2px 8px rgba(0,0,0,.14)}header .logo small,header .flag{color:var(--hmt)}header .flag{background:var(--hib)}header .logo .mk{background:var(--mk);color:var(--mkt)}header .ib,header .hb{background:var(--hib);color:var(--htx);border-color:transparent}header .ib:hover,header .hb:hover{background:var(--hib);filter:brightness(1.15)}header .search input{background:#fff;color:#111;border-color:transparent}header .search input:focus{background:#fff;border-color:var(--hsb)}header .sb{background:var(--hsb);color:var(--hsbt)}header .dot{box-shadow:none}
+header{border-bottom:1px solid var(--bd);box-shadow:0 4px 12px rgba(0,0,0,.05)}.card{border-radius:2px;border:0;box-shadow:none}.card:hover{transform:none;box-shadow:0 6px 18px rgba(0,0,0,.12)}.grid:not(.list) .im{height:auto;aspect-ratio:3/4}.btn,.sb{border-radius:4px;text-transform:uppercase;letter-spacing:.06em}.tabs button{text-transform:uppercase;letter-spacing:.08em;font-size:12px}
+header .search input::placeholder{color:#5f6368;opacity:1}
+.app.dark .dc{color:#0b0f14}
 `;
   root.innerHTML = '<style>' + CSS + '</style><div class="app" id="app"></div>';
   const app = root.getElementById('app');

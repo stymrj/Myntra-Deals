@@ -1,5 +1,8 @@
 # Changelog
 
+## Unreleased
+- Panel has its own Myntra look: white header, pink accents, tall photo-first cards, uppercase buttons. Light and dark themes both updated; features unchanged.
+
 ## v2.0.0 — 2026-11-08
 - Fixed (2026-11-09): install button now reads “Myntra Deals” instead of the generic “PriceDrop Hunter”, so the dragged bookmark is named after this store instead of colliding with every other tool.
 - Fixed (2026-11-09): highest-discount items no longer vanish — a missing or stale MRP falls back to the payload's own discount % (MRP back-computed from it), object/range prices parse instead of ₹0, and mobile-web Redux `discountedPrice` is read. Previously these items computed 0% off and the Min-discount filter hid them. The Telegram bot no longer ends a scan early on a short page (only on the last item's discount).
