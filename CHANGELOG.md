@@ -6,6 +6,7 @@
 - The scan dialog's product box runs the same search, and an empty result says why (blocked, no location, no match).
 
 ## Unreleased
+- Fixed: the daily deals feed no longer publishes an empty list when Myntra refuses the scan. The run now fails, says why, and keeps the last list. `FEED_RUNNER` lets the feed run from a home connection, because Myntra blocks GitHub's servers (README → Daily deals feed).
 - Panel has its own Myntra look: white header, pink accents, tall photo-first cards, uppercase buttons. Light and dark themes both updated; features unchanged.
 
 ## v2.0.0 — 2026-11-08

@@ -137,6 +137,8 @@ async function run(platform, argv = process.argv.slice(2)) {
   // workflow extracts it with `tail -n 1` (other console.log lines stay).
   if (jsonMode) {
     if (blocked) return 1;
+    // Never publish an empty list as if the scan had worked.
+    if (!found.size) { console.error(`No products received from ${platform.label}${failed ? ` (${failed} of ${jobs.length} aisles failed)` : ''}.`); return 1; }
     const minJson = +env.MIN_DISCOUNT || 50;
     const deals = [...found.values()]
       .filter(p => p.inStock && p.disc >= minJson)

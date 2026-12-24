@@ -23,12 +23,18 @@ concurrency:
   group: deals-feed
   cancel-in-progress: false
 
+defaults:
+  run:
+    shell: bash   # also on a Windows runner
+
 jobs:
   feed:
     # Same gate as telegram-bot.yml: set the repository variable
     # BOT_ENABLED to "true" to let scheduled runs start.
     if: github.event_name == 'workflow_dispatch' || vars.BOT_ENABLED == 'true'
-    runs-on: ${{ vars.RUNNER || 'ubuntu-latest' }}
+    # FEED_RUNNER = "self-hosted" runs this job on your own computer. The store
+    # refuses GitHub's servers, see README → Daily deals feed.
+    runs-on: ${{ vars.FEED_RUNNER || vars.RUNNER || 'ubuntu-latest' }}
     timeout-minutes: 20
     env:
       MIN_DISCOUNT: ${{ vars.MIN_DISCOUNT }}
@@ -46,7 +52,16 @@ jobs:
           node-version: 20
 
       - name: Scan and emit feed JSON
-        run: node bot/run.js --json | tail -n 1 > deals.json
+        # The scan's last output line is the JSON. A failed scan stops here, so the
+        # last good list stays published and the reason shows on the run page.
+        run: |
+          if ! node bot/run.js --json > scan.log 2> scan.err; then
+            cat scan.log scan.err
+            echo "::error title=Myntra feed not published::$(grep . scan.err | tail -n 1)"
+            exit 1
+          fi
+          cat scan.log scan.err
+          tail -n 1 scan.log > deals.json
 
       - name: Validate deals.json
         run: |

@@ -81,9 +81,17 @@ module.exports = {
       const r = await fetch(url, { headers: { accept: 'application/json', 'user-agent': UA, referer: 'https://www.myntra.com/' } });
       if (r.status === 429 || r.status === 503) { await sleep(4000 * (a + 1)); continue; }
       if (r.status === 401 || r.status === 403) throw Object.assign(new Error('Myntra refused the request (HTTP ' + r.status + ').'), { blocked: true });
-      if (!r.ok) return [];
+      if (!r.ok) throw new Error('HTTP ' + r.status);
       const ct = r.headers.get('content-type') || '';
-      if (ct.indexOf('json') < 0) return extractPageProducts(await r.text()).map(x => normalise(x, job.g.name + ' › ' + job.sub[1])).filter(Boolean);
+      if (ct.indexOf('json') < 0) {
+        const html = await r.text();
+        // Myntra answers cloud servers with HTTP 200 and a fake "Site Maintenance" page.
+        if (!/window\.__myx|__REDUX_STATE__|pageStateData/.test(html)) {
+          const title = (html.match(/<title[^>]*>([^<]*)/i) || [])[1] || 'unknown';
+          throw Object.assign(new Error('Myntra sent a "' + title.trim() + '" page instead of products. It does this to cloud servers such as GitHub\'s; run the scan from a home connection (see README).'), { blocked: true });
+        }
+        return extractPageProducts(html).map(x => normalise(x, job.g.name + ' › ' + job.sub[1])).filter(Boolean);
+      }
       const j = await r.json();
       const raw = j.products || (j.searchData && j.searchData.results && j.searchData.results.products) || [];
       const items = raw.map(x => normalise(x, job.g.name + ' › ' + job.sub[1])).filter(Boolean);

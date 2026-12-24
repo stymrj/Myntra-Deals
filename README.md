@@ -103,6 +103,19 @@ Optional variables: `MIN_DISCOUNT` (default 60), `THRESHOLDS` (e.g. `men=55,beau
 
 Local run: `cp .env.example .env`, then `node bot/run.js --dry-run` (prints, sends nothing) or `node bot/run.js`. Node 18+, no `npm install` needed.
 
+## Daily deals feed
+
+`.github/workflows/deals-feed.yml` publishes the day's 20 biggest discounts to the `feed` branch (`deals.json`) at 08:30 IST. The Telegram subscription bot reads it.
+
+**Myntra refuses GitHub's servers** (every request gets a "Site Maintenance" page), so on GitHub's own machines this job fails with "Myntra feed not published" and leaves the last list in place. Run it from your home internet connection instead:
+
+1. Check that your connection works: `node bot/run.js --json`. The last line should list deals. If it reports a refusal here too, a home runner will not help.
+2. In this repo open **Settings → Actions → Runners → New self-hosted runner**, choose your system, and run the commands it shows. Windows also needs [Git for Windows](https://git-scm.com/download/win).
+3. In **Settings → Secrets and variables → Actions → Variables** add `FEED_RUNNER` = `self-hosted`.
+4. **Actions → Publish daily deals feed → Run workflow.**
+
+The computer has to be on, with the runner started, for the job to run; GitHub keeps a waiting job for up to 24 hours. This repo is public, so also set **Settings → Actions → General → Approval for running fork pull request workflows** to **Require approval for all external contributors**, and never approve one you have not read: it would run on your computer.
+
 ## How it gets data
 
 Uses the search API Myntra's own listing pages use, sorted by discount, 50 products per page. If that API answers with a page instead of JSON, the tool reads the product data embedded in the page (desktop, mobile-web and category-page shapes). No sign-in or address is needed.
