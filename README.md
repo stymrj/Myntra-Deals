@@ -36,6 +36,7 @@ Scans the Myntra categories you pick, sorted by discount, and shows the biggest 
 - Unit price (per kg, litre or piece) with a value sort
 - One-tap presets: under ₹99, 50% off, save ₹100+, price drops, lowest ever, best value
 - A setup checklist on first open
+- Product search: type a product or brand and press Enter to search Myntra itself, at any discount. Commas separate products (`nike shoes, puma shoes`)
 - Filters: search, category, brand, maximum price, minimum discount, stock, saved items
 - In-stock-only is on by default; turn it off to see out-of-stock items, labelled as such
 - Built-in self-test (sidebar → Self-test) checks the parser on samples, no network needed
