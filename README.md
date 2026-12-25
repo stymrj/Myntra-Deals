@@ -20,7 +20,7 @@ Scans the Myntra categories you pick, sorted by discount, and shows the biggest 
 
 ## Why v2 is stronger
 
-- **Reliability:** gateway API + listing-page fallback (desktop, mobile-web Redux, category pages), retries with exponential backoff, and empty-state diagnostics that say *why* a scan returned nothing (signed out, rate-limited, failed categories, empty categories). A built-in self-test (sidebar → Self-test) runs the parser on inline samples in your browser, no network needed.
+- **Reliability:** gateway API + listing-page fallback (desktop, mobile-web Redux, category pages), retries with exponential backoff, and empty-state diagnostics that say *why* a scan returned nothing (signed out, rate-limited, failed categories, empty categories). A built-in self-test (Tools → Self-test) runs the parser on inline samples in your browser, no network needed.
 - **Depth:** 3 pages per category by default (was 1), 45 sub-categories, 3 parallel category workers with progress, and de-dupe across pages and categories by product id.
 - **Power features the baseline lacks:** lowest-ever + price-drop labels and Telegram alerts, saved-item price tracking with a sparkline, a cross-category "Biggest discounts" row, unit-price / value sort, multi-word search, and CSV + JSON export.
 - **Bot:** scheduled Telegram bot with a price-history state file (dedupe + price-drop + restock alerts, 30-day pruning), not just a latest-deals list.
@@ -39,7 +39,7 @@ Scans the Myntra categories you pick, sorted by discount, and shows the biggest 
 - Product search: type a product or brand and press Enter to search Myntra itself, at any discount. Commas separate products (`nike shoes, puma shoes`)
 - Filters: search, category, brand, maximum price, minimum discount, stock, saved items
 - In-stock-only is on by default; turn it off to see out-of-stock items, labelled as such
-- Built-in self-test (sidebar → Self-test) checks the parser on samples, no network needed
+- Built-in self-test (Tools → Self-test) checks the parser on samples, no network needed
 - Empty-scan diagnostics say why nothing matched (signed out, rate-limited, failed categories, no pincode saved)
 - Shopping list with quantities, total and total savings
 - CSV export and copy-to-share text
@@ -60,7 +60,7 @@ Scans the Myntra categories you pick, sorted by discount, and shows the biggest 
 
 ## Use
 
-Pick categories in the scan picker, press Scan, and browse Best deals / All deals / Saved. Heart a deal to save it, Add to list to build a shopping list, and use the presets (under ₹99, 50% off, save ₹100+) for one-tap filtering. Press **Self-test** in the sidebar any time to check the parser without scanning.
+Pick categories in the scan picker, press Scan, and browse Best deals / All deals / Saved. Heart a deal to save it, Add to list to build a shopping list, and use the presets (under ₹99, 50% off, save ₹100+) for one-tap filtering. Press **Self-test** in Tools any time to check the parser without scanning.
 
 
 ## Keyboard shortcuts
@@ -122,7 +122,7 @@ Uses the search API Myntra's own listing pages use, sorted by discount, 50 produ
 
 ## Troubleshooting
 
-- **Blank results / "No deals found":** read the "No deals found — here is why" message — it names the cause. Reload myntra.com and scan again, or lower Min discount in the menu. If the gateway is down, v2 falls back to the listing page once — if that also fails, wait and retry.
+- **Blank results / "No deals found":** read the "No deals found — here is why" message — it names the cause. Reload myntra.com and scan again, or lower the discount filter. If the gateway is down, v2 falls back to the listing page once — if that also fails, wait and retry.
 - **Rate-limited:** the store throttled the scan ("Rate-limited by the store") — wait a few minutes before scanning again. The bot retries 429/503 responses, then stops that run.
 - **Mobile web shows nothing:** v2 reads the mobile-web page data, but Myntra changes its page format often. If a scan returns nothing on mobile web only, try desktop mode or the desktop site.
 - **Login / location:** no sign-in is needed. Size availability is summarised; check your size on the product page.
@@ -145,7 +145,7 @@ The regression test uses only the sample payload in `fixtures/sample-api.json` �
 ## Limitations
 
 - Myntra can change its internal APIs or page markup at any time; the parser reads responses loosely to survive small changes, but a big change can still break scans until the parser is updated.
-- Myntra lists millions of products, so Hunter reads the first page(s) of each category; raise Pages per category in the menu for more.
+- Myntra lists millions of products, so Hunter reads the first page(s) of each category; raise Pages per category in the scan dialog for more.
 - Size availability is summarised; check your size on the product page.
 - Live platform APIs could not be fully verified from the machine that built v2 — run a scan in your own browser before relying on it.
 
